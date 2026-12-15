@@ -1,0 +1,17 @@
+{
+  "name": "uchet365-crm",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "demo": "node --disable-warning=ExperimentalWarning seed-demo.js",
+    "green-setup": "node green-setup.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "openai": "^7.72.0"
+  }
+}
