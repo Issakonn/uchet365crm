@@ -1,0 +1,21 @@
+# Демо-стенд на бесплатном тарифе Render.
+# Бесплатный сервер засыпает после 15 минут без посетителей (просыпается ~1 минуту),
+# а база стирается при каждом перезапуске: демо-данные создаются заново (DEMO_MODE=1).
+services:
+  - type: web
+    name: uchet365-crm
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: ADMIN_LOGIN
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
